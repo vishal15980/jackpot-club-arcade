@@ -32,6 +32,7 @@ Bonus spins use the current bet for payout calculations, but do not charge credi
 - `js/game.js` owns game state, credit and bet handling, persistence, RNG, payout rules, and optional synthesized sound.
 - Each reel result is sampled independently according to the weights above. The code uses `crypto.getRandomValues()` and rejection sampling to map unsigned 32-bit values to integer ranges without modulo bias. Reel animation uses a long symbol strip and staggered CSS transforms with easing; the result is fixed before animation and displayed at the center payline when each reel stops.
 - The supplied image pack is used throughout the interface: the cabinet variants and side-handle poses animate the machine, the arrow sheets control wager changes and spins, the gold middle-box art frames the top-prize meter, and the popup/YES-NO/X-button art powers the help and reset dialogs. The reference GIF appears in the player guide; the background and all four symbols are used on the game screen.
+- The compact wallet stays at the top-right. Wager controls run in one horizontal panel below the machine, with the last-result panel directly underneath.
 - All original image files remain individual files under `assets/slot-machine/`.
 
 ## Scope

@@ -26,27 +26,15 @@
             <span class="sound-icon" aria-hidden="true">♪</span>
             <span id="sound-label">SOUND OFF</span>
           </button>
+          <div class="wallet-chip" aria-label="Current wallet balance">
+            <span class="wallet-mark" aria-hidden="true">◈</span>
+            <span class="wallet-copy"><small>WALLET</small><strong><span id="balance">1,000</span><i>CR</i></strong></span>
+          </div>
         </div>
       </header>
 
       <main id="top" class="game-layout">
-        <aside class="info-rail" aria-label="Player information and payouts">
-          <section class="panel balance-panel">
-            <div class="panel-kicker"><span class="kicker-mark">01</span> PLAYER WALLET</div>
-            <p class="metric-label">AVAILABLE CREDITS</p>
-            <p class="balance-value"><span id="balance">1,000</span><small>CR</small></p>
-            <div class="balance-rule"></div>
-            <div class="mini-stat-row">
-              <span>SESSION NET</span>
-              <strong id="session-net" class="net-positive">+0</strong>
-            </div>
-            <div class="mini-stat-row">
-              <span>SPINS PLAYED</span>
-              <strong id="spins-played">0</strong>
-            </div>
-            <p class="saved-note"><span aria-hidden="true">▣</span> Progress saves in this browser</p>
-          </section>
-
+        <aside class="info-rail" aria-label="Payout table and game reset">
           <section class="panel payout-panel" aria-labelledby="payout-title">
             <div class="panel-heading">
               <div>
@@ -121,31 +109,43 @@
 
         <aside class="controls-rail" aria-label="Game controls">
           <section class="panel controls-panel">
-            <div class="panel-kicker"><span class="kicker-mark">03</span> YOUR TURN</div>
-            <h2>Set your wager</h2>
-            <p class="control-description">Choose a bet, then spin the reels.</p>
-            <div class="bet-stepper" aria-label="Wager amount">
-              <button id="bet-down" class="step-button" type="button" aria-label="Decrease bet"><span class="step-icon step-icon-left" aria-hidden="true"></span></button>
-              <div class="bet-display"><span id="bet-value">10</span><small>CR / SPIN</small></div>
-              <button id="bet-up" class="step-button" type="button" aria-label="Increase bet"><span class="step-icon step-icon-right" aria-hidden="true"></span></button>
+            <div class="turn-heading">
+              <div class="panel-kicker"><span class="kicker-mark">03</span> YOUR TURN</div>
+              <h2>Set your wager</h2>
+              <p class="control-description">Your wager is deducted from the wallet when a paid spin starts.</p>
             </div>
-            <div class="quick-bet-menu" aria-label="Classic wager presets">
-              <button class="quick-bet" type="button" data-bet-preset="10" aria-pressed="false"><small>BET</small><strong>10</strong><span>CR</span></button>
-              <button class="quick-bet" type="button" data-bet-preset="50" aria-pressed="false"><small>BET</small><strong>50</strong><span>CR</span></button>
-              <button class="quick-bet" type="button" data-bet-preset="100" aria-pressed="false"><small>BET</small><strong>100</strong><span>CR</span></button>
+            <div class="turn-wager">
+              <div class="bet-stepper" aria-label="Wager amount">
+                <button id="bet-down" class="step-button" type="button" aria-label="Decrease bet"><span class="step-icon step-icon-left" aria-hidden="true"></span></button>
+                <div class="bet-display"><span id="bet-value">10</span><small>CR / SPIN</small></div>
+                <button id="bet-up" class="step-button" type="button" aria-label="Increase bet"><span class="step-icon step-icon-right" aria-hidden="true"></span></button>
+              </div>
+              <div class="bet-hints"><span>MIN 5</span><span>MAX 100</span></div>
             </div>
-            <div class="bet-hints"><span>MIN 5</span><span>MAX 100</span></div>
-
-            <button id="spin-button" class="spin-button" type="button">
-              <span class="spin-icon" aria-hidden="true"></span>
-              <span class="spin-button-copy"><strong id="spin-label">SPIN REELS</strong><small>OR PRESS SPACE</small></span>
-              <span class="spin-arrow" aria-hidden="true">›</span>
-            </button>
-            <div class="free-spins" id="free-spins" hidden>
-              <span class="free-spin-star" aria-hidden="true">✦</span>
-              <span><strong id="free-spins-count">0</strong> BONUS SPINS READY</span>
+            <div class="turn-presets">
+              <p class="turn-presets-label">QUICK BET</p>
+              <div class="quick-bet-menu" aria-label="Classic wager presets">
+                <button class="quick-bet" type="button" data-bet-preset="10" aria-pressed="false"><small>BET</small><strong>10</strong><span>CR</span></button>
+                <button class="quick-bet" type="button" data-bet-preset="50" aria-pressed="false"><small>BET</small><strong>50</strong><span>CR</span></button>
+                <button class="quick-bet" type="button" data-bet-preset="100" aria-pressed="false"><small>BET</small><strong>100</strong><span>CR</span></button>
+              </div>
             </div>
-            <p class="no-credit-note" id="no-credit-note" hidden>Not enough credits. Reset demo credits to play again.</p>
+            <div class="turn-stats" aria-label="Session statistics">
+              <div><small>SESSION NET</small><strong id="session-net" class="net-positive">+0</strong></div>
+              <div><small>SPINS PLAYED</small><strong id="spins-played">0</strong></div>
+            </div>
+            <div class="turn-action">
+              <button id="spin-button" class="spin-button" type="button">
+                <span class="spin-icon" aria-hidden="true"></span>
+                <span class="spin-button-copy"><strong id="spin-label">SPIN REELS</strong><small>OR PRESS SPACE</small></span>
+                <span class="spin-arrow" aria-hidden="true">›</span>
+              </button>
+              <div class="free-spins" id="free-spins" hidden>
+                <span class="free-spin-star" aria-hidden="true">✦</span>
+                <span><strong id="free-spins-count">0</strong> BONUS SPINS READY</span>
+              </div>
+              <p class="no-credit-note" id="no-credit-note" hidden>Not enough credits. Reset demo credits to play again.</p>
+            </div>
           </section>
 
           <section class="panel result-panel" aria-labelledby="result-title">
