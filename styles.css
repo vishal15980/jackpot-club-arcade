@@ -69,6 +69,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
 .sound-toggle:hover { border-color: rgba(169, 139, 255, .65); color: var(--ink); }
 .sound-toggle[aria-pressed="true"] { border-color: rgba(123, 233, 236, .55); color: var(--cyan); background: rgba(32, 74, 95, .23); }
 .sound-icon { font-size: 15px; line-height: 10px; }
+.topbar-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.help-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid rgba(185, 163, 255, .19); border-radius: 7px; background: rgba(26, 19, 56, .48); color: #c9c1dd; cursor: pointer; font-size: 8px; font-weight: 850; letter-spacing: .1em; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.help-toggle:hover { border-color: rgba(169, 139, 255, .65); background: rgba(80, 57, 143, .3); color: #fff; }
+.help-toggle span { display: grid; width: 16px; height: 16px; place-items: center; border: 1px solid rgba(169, 139, 255, .54); border-radius: 50%; color: var(--violet); font-size: 10px; }
 
 .game-layout {
   display: grid;
@@ -121,15 +125,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
 .eyebrow span { padding: 0 2px; color: #635b7f; }
 .stage-heading h1 { margin: 0; font-size: clamp(20px, 2.3vw, 29px); font-weight: 800; letter-spacing: -.05em; }
 .stage-heading h1 span { color: #c5adff; }
-.jackpot-chip { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid rgba(255, 201, 109, .27); border-radius: 8px; background: rgba(75, 48, 57, .26); color: #e9c57f; }
-.chip-star { font-size: 17px; text-shadow: 0 0 13px rgba(255, 204, 112, .75); }
-.jackpot-chip > span:last-child { display: grid; gap: 2px; color: #a798b0; font-size: 6px; font-weight: 800; letter-spacing: .15em; }
-.jackpot-chip strong { color: #ffe0a3; font-size: 10px; letter-spacing: .06em; }
+.jackpot-meter { position: relative; display: grid; width: clamp(134px, 19vw, 185px); aspect-ratio: 658 / 277; place-items: center; flex: 0 0 auto; }
+.jackpot-meter > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; image-rendering: pixelated; }
+.jackpot-meter-copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: 3px; margin-top: -2px; text-shadow: 0 1px 2px rgba(5, 6, 18, .7); }
+.jackpot-meter-copy small { color: #ead4b4; font-size: 6px; font-weight: 850; letter-spacing: .2em; }
+.jackpot-meter-copy strong { color: #ffe09c; font-size: clamp(10px, 1.2vw, 14px); font-weight: 900; letter-spacing: .11em; }
 
 .machine-stage { position: relative; display: grid; width: 100%; max-width: 690px; margin: 0 auto; place-items: center; }
 .stage-halo { position: absolute; width: 67%; height: 54%; border-radius: 50%; background: rgba(112, 77, 255, .22); filter: blur(70px); pointer-events: none; }
 .cabinet-wrap { position: relative; width: min(100%, 690px); aspect-ratio: 816 / 624; transition: filter .4s ease; }
 .cabinet-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; user-select: none; pointer-events: none; }
+.lever-art { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; image-rendering: pixelated; user-select: none; pointer-events: none; transition: transform .18s ease; }
+.cabinet-wrap.is-pulling .lever-art { transform: translateY(5px); }
 .cabinet-wrap.is-winning { filter: drop-shadow(0 0 22px rgba(255, 207, 102, .48)); }
 .reels-window { position: absolute; top: 38.72%; left: 27.25%; display: grid; width: 46.8%; height: 35.2%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2%; overflow: hidden; padding: .5% 1.25%; background: linear-gradient(180deg, rgba(189, 245, 246, .3), rgba(233, 255, 252, .22) 50%, rgba(175, 222, 230, .28)); }
 .reel { position: relative; z-index: 1; min-width: 0; height: 100%; overflow: hidden; border-right: 1px solid rgba(53, 60, 114, .54); border-left: 1px solid rgba(56, 64, 115, .45); background: linear-gradient(180deg, rgba(219, 254, 255, .45), rgba(255, 255, 255, .13) 50%, rgba(207, 245, 248, .38)); box-shadow: inset 0 0 10px rgba(54, 71, 130, .11); }
@@ -142,7 +149,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
 .symbol-cell img { display: block; width: min(78%, 80px); max-height: 88%; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 3px 1px rgba(39, 44, 95, .18)); user-select: none; }
 .payline { position: absolute; z-index: 3; top: 50%; right: 0; left: 0; display: flex; justify-content: space-between; padding: 0 2%; color: rgba(255, 224, 129, .84); font-size: 8px; line-height: 1; text-shadow: 0 0 8px rgba(255, 181, 86, .8); transform: translateY(-50%); pointer-events: none; }
 .payline::before { position: absolute; z-index: -1; top: 50%; right: 0; left: 0; height: 1px; content: ""; background: linear-gradient(90deg, transparent, rgba(255, 214, 115, .46) 5%, rgba(255, 242, 183, .2) 50%, rgba(255, 214, 115, .46) 95%, transparent); }
-.spin-hotspot { position: absolute; top: 50.2%; right: 4%; width: 12.2%; height: 15%; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.spin-hotspot { position: absolute; z-index: 4; top: 50.2%; right: 4%; width: 12.2%; height: 15%; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
 .spin-hotspot:focus-visible { outline-offset: 1px; }
 .stage-status { display: flex; justify-content: center; align-items: center; min-height: 39px; gap: 9px; margin: 0 auto; padding: 0 15px; border: 1px solid rgba(185, 163, 255, .14); border-radius: 7px; background: rgba(19, 14, 43, .68); color: #c3bbd8; font-size: 9px; text-align: center; }
 .status-lamp { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px rgba(123, 233, 236, .63); }
@@ -157,12 +164,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
 .controls-panel h2 { margin-top: 13px; font-size: 17px; }
 .control-description { margin: 6px 0 17px; color: #968eac; font-size: 9px; line-height: 1.5; }
 .bet-stepper { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; min-height: 58px; border: 1px solid rgba(180, 158, 245, .22); border-radius: 9px; background: rgba(12, 9, 29, .55); }
-.step-button { width: 30px; height: 30px; justify-self: center; padding: 0; border: 1px solid rgba(174, 153, 232, .2); border-radius: 7px; background: rgba(112, 82, 195, .18); color: #dcd3ff; cursor: pointer; font-size: 20px; line-height: 1; transition: background .2s ease, border-color .2s ease; }
+.step-button { display: grid; width: 36px; height: 36px; place-items: center; justify-self: center; padding: 0; border: 1px solid rgba(174, 153, 232, .2); border-radius: 8px; background: rgba(112, 82, 195, .18); cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .15s ease; }
 .step-button:hover:not(:disabled) { border-color: rgba(196, 173, 255, .6); background: rgba(122, 84, 237, .45); }
-.step-button:disabled { opacity: .35; cursor: default; }
+.step-button:active:not(:disabled) { transform: translateY(1px); }
+.step-button:disabled { opacity: .4; cursor: default; }
+.step-icon { display: block; width: 29px; height: 29px; background-repeat: no-repeat; background-position: center top; background-size: 100% 400%; image-rendering: pixelated; }
+.step-icon-left { background-image: url("assets/slot-machine/slot_machine_buttons-04.png"); }
+.step-icon-right { background-image: url("assets/slot-machine/slot_machine_buttons-03.png"); }
+.step-button:hover:not(:disabled) .step-icon { background-position: center 33.333%; }
+.step-button:active:not(:disabled) .step-icon { background-position: center 66.666%; }
+.step-button:disabled .step-icon { background-position: center 100%; }
 .bet-display { display: grid; justify-items: center; gap: 1px; }
 .bet-display > span { font-size: 22px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .bet-display small { color: #8f86aa; font-size: 7px; font-weight: 800; letter-spacing: .14em; }
+.quick-bet-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.quick-bet { display: flex; min-height: 36px; align-items: baseline; justify-content: center; gap: 3px; padding: 7px 5px 6px; border: 1px solid rgba(174, 153, 232, .16); border-radius: 6px; background: rgba(20, 14, 45, .62); color: #b9b1cd; cursor: pointer; transition: border-color .18s ease, background .18s ease, color .18s ease; }
+.quick-bet:hover { border-color: rgba(169, 139, 255, .5); background: rgba(105, 77, 191, .22); color: white; }
+.quick-bet[aria-pressed="true"] { border-color: rgba(255, 201, 109, .6); background: rgba(255, 201, 109, .1); color: #ffe0a3; }
+.quick-bet:disabled { opacity: .45; cursor: not-allowed; }
+.quick-bet small { color: #8c84a3; font-size: 6px; font-weight: 850; letter-spacing: .08em; }
+.quick-bet strong { font-size: 10px; font-weight: 900; }
+.quick-bet span { color: #8c84a3; font-size: 6px; font-weight: 800; }
 .bet-hints { display: flex; justify-content: space-between; margin: 7px 2px 17px; color: #726b89; font-size: 7px; font-weight: 800; letter-spacing: .1em; }
 .spin-button { display: flex; width: 100%; min-height: 60px; align-items: center; gap: 11px; padding: 8px 10px; border: 1px solid rgba(255, 201, 109, .6); border-radius: 9px; background: linear-gradient(115deg, #f0a343, #bf5a59 55%, #8650bd); box-shadow: 0 5px 0 #5c3479, 0 11px 25px rgba(193, 93, 127, .18), inset 0 1px 0 rgba(255,255,255,.42); color: #fff9ed; cursor: pointer; text-align: left; transition: transform .14s ease, filter .2s ease, box-shadow .2s ease; }
 .spin-button:hover:not(:disabled) { filter: brightness(1.11); box-shadow: 0 5px 0 #5c3479, 0 12px 30px rgba(224, 111, 141, .33), inset 0 1px 0 rgba(255,255,255,.52); }
@@ -191,6 +213,45 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
 .fairness-note { display: flex; gap: 6px; margin: 0; color: #827995; font-size: 7px; line-height: 1.5; }
 .fairness-note span { color: var(--cyan); }
 
+.arcade-modal { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 22px; }
+.arcade-modal[hidden] { display: none; }
+.modal-scrim { position: absolute; inset: 0; background: rgba(6, 4, 18, .78); backdrop-filter: blur(5px); }
+.dialog-card { position: relative; z-index: 1; width: min(860px, 100%); min-height: 360px; overflow: hidden; aspect-ratio: 1730 / 873; color: #f6f2ff; filter: drop-shadow(0 24px 70px rgba(0,0,0,.52)); }
+.dialog-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.dialog-content { position: relative; z-index: 1; width: 100%; height: 100%; }
+.dialog-close { position: absolute; z-index: 3; top: 11%; right: 4.5%; display: grid; width: 43px; height: 43px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.close-sprite { display: block; width: 100%; height: 100%; background: url("assets/slot-machine/slot_machine_buttons-02.png") center top / 100% 400% no-repeat; image-rendering: pixelated; }
+.dialog-close:hover .close-sprite { background-position: center 33.333%; }
+.dialog-close:active .close-sprite { background-position: center 66.666%; }
+.dialog-kicker { margin: 0 0 8px; color: #b5a3ea; font-size: 8px; font-weight: 850; letter-spacing: .2em; }
+.help-content { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 28px; padding: 56px 74px 48px; }
+.help-copy h2, .reset-content h2 { margin: 0 0 12px; color: #fff; font-size: clamp(22px, 3vw, 32px); letter-spacing: -.04em; }
+.help-copy > p:not(.dialog-kicker):not(.dialog-footnote), .reset-content > p:not(.dialog-kicker) { margin: 0 0 10px; color: #cec7e4; font-size: 11px; line-height: 1.55; }
+.help-copy ul { display: grid; gap: 7px; margin: 13px 0 11px; padding-left: 17px; color: #cfc7df; font-size: 10px; line-height: 1.45; }
+.help-copy li::marker { color: var(--gold); }
+.help-copy li strong { color: #ffe1a7; }
+.help-copy kbd { padding: 2px 5px; border: 1px solid rgba(213, 201, 255, .28); border-radius: 4px; background: rgba(255,255,255,.08); color: white; font: inherit; }
+.dialog-footnote { margin: 13px 0 0; color: #9289a9; font-size: 8px; }
+.reference-art { min-width: 0; margin: 0; padding: 8px; border: 1px solid rgba(195, 174, 255, .24); border-radius: 9px; background: rgba(9, 7, 22, .7); box-shadow: 0 8px 25px rgba(0,0,0,.22); }
+.reference-art img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.reference-art figcaption { margin-top: 7px; color: #998daf; font-size: 6px; font-weight: 850; letter-spacing: .16em; text-align: center; }
+.reset-dialog { width: min(520px, 100%); min-height: 280px; }
+.reset-content { display: grid; align-content: center; justify-items: center; padding: 40px 60px 36px; text-align: center; }
+.reset-content .dialog-kicker { margin-bottom: 10px; }
+.reset-content h2 { margin-bottom: 8px; font-size: 23px; }
+.reset-content > p:not(.dialog-kicker) { max-width: 320px; margin-bottom: 14px; }
+.reset-content > p strong { color: #ffe1a7; }
+.confirm-buttons { display: flex; align-items: center; justify-content: center; gap: 11px; width: 100%; }
+.yes-no-button { width: min(160px, 42%); height: 58px; padding: 0; border: 0; background-image: url("assets/slot-machine/Yes_No_Btn.png"); background-repeat: no-repeat; background-size: 270% 500%; cursor: pointer; transition: filter .16s ease, transform .16s ease; }
+.yes-button { background-position: 0 0; }
+.no-button { background-position: 80% 0; }
+.yes-button:hover { background-position: 0 42%; }
+.no-button:hover { background-position: 80% 42%; }
+.yes-button:active { background-position: 0 83%; transform: translateY(2px); }
+.no-button:active { background-position: 80% 83%; transform: translateY(2px); }
+.yes-no-button:hover { filter: brightness(1.08); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
 .page-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; max-width: 1450px; margin: 0 auto; padding: 13px 0 0; border-top: 1px solid rgba(196, 175, 255, .1); color: #6e6687; font-size: 7px; font-weight: 800; letter-spacing: .16em; }
 .page-footer b { color: #a68cff; }
 
@@ -212,7 +273,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
   .payout-row { min-height: 33px; }
   .payout-row img { width: 24px; height: 24px; }
   .stage-heading { padding: 0; }
-  .jackpot-chip { padding: 7px 8px; }
+  .jackpot-meter { width: 145px; }
 }
 
 @media (max-width: 760px) {
@@ -236,11 +297,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
   .brand-subtitle { font-size: 7px; }
   .brand-mark { width: 33px; height: 33px; }
   .sound-toggle { padding: 7px 8px; font-size: 8px; }
+  .help-toggle { gap: 5px; padding: 7px 7px; font-size: 7px; }
   .stage-heading h1 { font-size: 21px; }
-  .jackpot-chip { gap: 5px; padding: 6px; }
-  .chip-star { font-size: 14px; }
-  .jackpot-chip > span:last-child { font-size: 5px; }
-  .jackpot-chip strong { font-size: 8px; }
+  .jackpot-meter { width: 126px; }
+  .jackpot-meter-copy small { font-size: 5px; }
+  .jackpot-meter-copy strong { font-size: 9px; }
   .reels-window { gap: 1.7%; }
   .controls-rail { grid-template-columns: 1fr; }
   .info-rail { grid-template-columns: 1fr; }
@@ -255,6 +316,19 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
   .reset-button { grid-column: auto; }
   .stage-status { justify-content: flex-start; }
   .status-right { margin-left: auto; }
+  .arcade-modal { padding: 12px; }
+  .dialog-card { width: min(460px, 100%); min-height: 0; aspect-ratio: auto; }
+  .dialog-frame { content: url("assets/slot-machine/popup.png"); }
+  .help-content { grid-template-columns: 1fr; gap: 14px; padding: 46px 34px 28px; }
+  .help-copy h2 { font-size: 23px; }
+  .help-copy > p:not(.dialog-kicker):not(.dialog-footnote), .reset-content > p:not(.dialog-kicker) { font-size: 10px; }
+  .help-copy ul { gap: 4px; margin: 9px 0; font-size: 9px; }
+  .dialog-footnote { margin-top: 8px; }
+  .reference-art { width: min(250px, 82%); justify-self: center; }
+  .reset-dialog { min-height: 300px; }
+  .reset-content { padding: 52px 35px 38px; }
+  .dialog-close { top: 9px; right: 9px; width: 34px; height: 34px; }
+  .yes-no-button { width: min(140px, 43%); height: 50px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

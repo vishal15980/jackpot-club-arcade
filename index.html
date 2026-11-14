@@ -20,10 +20,13 @@
           </span>
         </a>
         <div class="topbar-status"><span class="live-dot"></span> FREE PLAY <span class="topbar-divider">/</span> CREDITS ONLY</div>
-        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
-          <span class="sound-icon" aria-hidden="true">♪</span>
-          <span id="sound-label">SOUND OFF</span>
-        </button>
+        <div class="topbar-actions">
+          <button class="help-toggle" id="help-button" type="button"><span aria-hidden="true">?</span> HOW TO PLAY</button>
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+            <span class="sound-icon" aria-hidden="true">♪</span>
+            <span id="sound-label">SOUND OFF</span>
+          </button>
+        </div>
       </header>
 
       <main id="top" class="game-layout">
@@ -86,20 +89,24 @@
               <p class="eyebrow">MAIN FLOOR <span>—</span> MACHINE 03</p>
               <h1>Neon <span>Jackpot</span></h1>
             </div>
-            <div class="jackpot-chip"><span class="chip-star">✦</span><span>TOP PRIZE<strong>60× BET</strong></span></div>
+            <div class="jackpot-meter" aria-label="Top prize is sixty times the bet">
+              <img src="assets/slot-machine/slot_machine_Middle_box.png" alt="">
+              <span class="jackpot-meter-copy"><small>TOP PRIZE</small><strong>60× BET</strong></span>
+            </div>
           </div>
 
           <div class="machine-stage">
             <div class="stage-halo" aria-hidden="true"></div>
             <div class="cabinet-wrap" id="cabinet">
-              <img class="cabinet-art" src="assets/slot-machine/slot-machine1.png" alt="Purple arcade slot machine cabinet">
+              <img class="cabinet-art" id="cabinet-art" src="assets/slot-machine/slot-machine1.png" alt="Purple arcade slot machine cabinet">
+              <img class="lever-art" id="lever-art" src="assets/slot-machine/slot-machine2.png" alt="" aria-hidden="true">
               <div class="reels-window" id="reels-window" aria-label="Three slot reels">
                 <div class="reel" id="reel-0" aria-label="First reel"><div class="reel-track"></div></div>
                 <div class="reel" id="reel-1" aria-label="Second reel"><div class="reel-track"></div></div>
                 <div class="reel" id="reel-2" aria-label="Third reel"><div class="reel-track"></div></div>
                 <div class="payline" aria-hidden="true"><span>✦</span><span>✦</span></div>
               </div>
-              <button id="cabinet-spin" class="spin-hotspot" type="button" aria-label="Spin the reels"></button>
+              <button id="cabinet-spin" class="spin-hotspot" type="button" aria-label="Pull the side handle to spin the reels"></button>
             </div>
           </div>
 
@@ -118,9 +125,14 @@
             <h2>Set your wager</h2>
             <p class="control-description">Choose a bet, then spin the reels.</p>
             <div class="bet-stepper" aria-label="Wager amount">
-              <button id="bet-down" class="step-button" type="button" aria-label="Decrease bet">−</button>
+              <button id="bet-down" class="step-button" type="button" aria-label="Decrease bet"><span class="step-icon step-icon-left" aria-hidden="true"></span></button>
               <div class="bet-display"><span id="bet-value">10</span><small>CR / SPIN</small></div>
-              <button id="bet-up" class="step-button" type="button" aria-label="Increase bet">+</button>
+              <button id="bet-up" class="step-button" type="button" aria-label="Increase bet"><span class="step-icon step-icon-right" aria-hidden="true"></span></button>
+            </div>
+            <div class="quick-bet-menu" aria-label="Classic wager presets">
+              <button class="quick-bet" type="button" data-bet-preset="10" aria-pressed="false"><small>BET</small><strong>10</strong><span>CR</span></button>
+              <button class="quick-bet" type="button" data-bet-preset="50" aria-pressed="false"><small>BET</small><strong>50</strong><span>CR</span></button>
+              <button class="quick-bet" type="button" data-bet-preset="100" aria-pressed="false"><small>BET</small><strong>100</strong><span>CR</span></button>
             </div>
             <div class="bet-hints"><span>MIN 5</span><span>MAX 100</span></div>
 
@@ -150,6 +162,49 @@
           </section>
         </aside>
       </main>
+
+      <div class="arcade-modal" id="help-modal" hidden>
+        <div class="modal-scrim" data-close-modal="help"></div>
+        <section class="dialog-card help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <img class="dialog-frame" src="assets/slot-machine/popup.png" alt="">
+          <button class="dialog-close" type="button" data-close-modal="help" aria-label="Close how to play"><span class="close-sprite" aria-hidden="true"></span></button>
+          <div class="dialog-content help-content">
+            <div class="help-copy">
+              <p class="dialog-kicker">JACKPOT CLUB · PLAYER GUIDE</p>
+              <h2 id="help-title">How to play</h2>
+              <p>Choose a wager, then pull the red side handle or press <kbd>Space</kbd>. Three matching symbols on the center line win.</p>
+              <ul>
+                <li><strong>Cherries</strong> pay 4×</li>
+                <li><strong>Bells</strong> pay 8×</li>
+                <li><strong>Three 7s</strong> pay 35× and add 2 bonus spins</li>
+                <li><strong>Three BARs</strong> pay 60×</li>
+              </ul>
+              <p class="dialog-footnote">Credits are saved in this browser. Demo play only.</p>
+            </div>
+            <figure class="reference-art">
+              <img src="assets/slot-machine/4tXlXs.gif" alt="Reference image showing the original slot machine, symbols, and classic bet menu" loading="lazy">
+              <figcaption>ORIGINAL CABINET &amp; BET MENU</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <div class="arcade-modal" id="reset-modal" hidden>
+        <div class="modal-scrim" data-close-modal="reset"></div>
+        <section class="dialog-card reset-dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+          <img class="dialog-frame" src="assets/slot-machine/popup.png" alt="">
+          <button class="dialog-close" type="button" data-close-modal="reset" aria-label="Close reset confirmation"><span class="close-sprite" aria-hidden="true"></span></button>
+          <div class="dialog-content reset-content">
+            <p class="dialog-kicker">PLAYER WALLET · CONFIRM</p>
+            <h2 id="reset-title">Start a fresh session?</h2>
+            <p>This resets the balance to <strong>1,000 credits</strong> and the wager to 10 credits.</p>
+            <div class="confirm-buttons">
+              <button class="yes-no-button yes-button" id="confirm-reset" type="button" aria-label="Yes, reset demo credits"><span class="visually-hidden">Yes, reset demo credits</span></button>
+              <button class="yes-no-button no-button" id="cancel-reset" type="button" aria-label="No, keep playing"><span class="visually-hidden">No, keep playing</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <footer class="page-footer">
         <span>JACKPOT CLUB <b>·</b> ARCADE DEMO</span>

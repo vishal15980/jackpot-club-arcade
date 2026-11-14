@@ -15,6 +15,11 @@ const MAX_BET = 100;
 const BET_STEP = 5;
 const SPIN_DURATIONS = [1500, 2050, 2600];
 const CENTER_SYMBOL_INDEX = 24;
+const CABINET_STATES = {
+  idle: { cabinet: "slot-machine1.png", lever: "slot-machine2.png" },
+  spinning: { cabinet: "slot-machine4.png", lever: "slot-machine3.png" },
+  win: { cabinet: "slot-machine5.png", lever: "slot-machine3.png" }
+};
 
 const elements = {
   balance: document.querySelector("#balance"),
@@ -35,13 +40,21 @@ const elements = {
   resultDetail: document.querySelector("#result-detail"),
   lastWin: document.querySelector("#last-win"),
   cabinet: document.querySelector("#cabinet"),
+  cabinetArt: document.querySelector("#cabinet-art"),
+  leverArt: document.querySelector("#lever-art"),
   soundToggle: document.querySelector("#sound-toggle"),
   soundLabel: document.querySelector("#sound-label"),
-  resetButton: document.querySelector("#reset-button")
+  resetButton: document.querySelector("#reset-button"),
+  helpButton: document.querySelector("#help-button"),
+  helpModal: document.querySelector("#help-modal"),
+  resetModal: document.querySelector("#reset-modal"),
+  confirmReset: document.querySelector("#confirm-reset"),
+  cancelReset: document.querySelector("#cancel-reset")
 };
 
 const numberFormat = new Intl.NumberFormat("en-US");
 const reelElements = REEL_IDS.map((id) => document.getElementById(id));
+const quickBetButtons = [...document.querySelectorAll("[data-bet-preset]")];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let state = loadState();
 let isSpinning = false;
@@ -123,6 +136,22 @@ function drawSymbol() {
 
 function symbolById(id) {
   return SYMBOLS.find((symbol) => symbol.id === id) || SYMBOLS[0];
+}
+
+function setCabinetState(stateName) {
+  const machineState = CABINET_STATES[stateName] || CABINET_STATES.idle;
+  elements.cabinetArt.src = `assets/slot-machine/${machineState.cabinet}`;
+  elements.leverArt.src = `assets/slot-machine/${machineState.lever}`;
+  elements.cabinet.dataset.state = stateName;
+}
+
+function showModal(modal) {
+  modal.hidden = false;
+  modal.querySelector("button")?.focus();
+}
+
+function hideModal(modal) {
+  modal.hidden = true;
 }
 
 function makeSymbolCell(symbol) {
@@ -208,6 +237,10 @@ function render() {
   elements.betDown.disabled = isSpinning || state.bet <= MIN_BET;
   elements.betUp.disabled = isSpinning || state.bet >= MAX_BET;
   elements.resetButton.disabled = isSpinning;
+  quickBetButtons.forEach((button) => {
+    button.disabled = isSpinning;
+    button.setAttribute("aria-pressed", String(Number(button.dataset.betPreset) === state.bet));
+  });
   elements.spinLabel.textContent = isSpinning ? "REELS SPINNING" : state.freeSpins > 0 ? "USE BONUS SPIN" : "SPIN REELS";
   elements.soundToggle.setAttribute("aria-pressed", String(state.soundEnabled));
   elements.soundLabel.textContent = state.soundEnabled ? "SOUND ON" : "SOUND OFF";
@@ -279,6 +312,9 @@ async function spin() {
   }
 
   isSpinning = true;
+  setCabinetState("spinning");
+  elements.cabinet.classList.add("is-pulling");
+  window.setTimeout(() => elements.cabinet.classList.remove("is-pulling"), 220);
   state.spins += 1;
   state.lastWin = 0;
   state.lastSymbol = "";
@@ -301,10 +337,14 @@ async function spin() {
     state.net += payout;
     state.lastWin = payout;
     state.lastSymbol = matchedSymbol.id;
+    setCabinetState("win");
     elements.resultTitle.textContent = `${matchedSymbol.name} match!`;
     elements.resultDetail.textContent = `${formatCredits(payout)} credits paid · ${matchedSymbol.multiplier}× wager`;
     elements.cabinet.classList.add("is-winning");
-    window.setTimeout(() => elements.cabinet.classList.remove("is-winning"), 1600);
+    window.setTimeout(() => {
+      elements.cabinet.classList.remove("is-winning");
+      if (!isSpinning) setCabinetState("idle");
+    }, 1600);
 
     if (matchedSymbol.id === "seven") {
       state.freeSpins += 2;
@@ -313,6 +353,7 @@ async function spin() {
     setStatus(`JACKPOT! Three ${matchedSymbol.name.toLowerCase()} on the center line.`, "win");
     playNotes(matchedSymbol.id === "bar" || matchedSymbol.id === "seven" ? [523, 659, 784, 1047] : [523, 659, 784], 0.11);
   } else {
+    setCabinetState("idle");
     elements.resultTitle.textContent = "No match this time";
     elements.resultDetail.textContent = "Three matching symbols wins the line.";
     setStatus("No line this time. Give it another spin.");
@@ -332,9 +373,24 @@ function changeBet(amount) {
   render();
 }
 
+function setBet(amount) {
+  if (isSpinning) return;
+  state.bet = Math.min(MAX_BET, Math.max(MIN_BET, Number(amount)));
+  state.bet = Math.round(state.bet / BET_STEP) * BET_STEP;
+  saveState();
+  render();
+}
+
+function openResetDialog() {
+  showModal(elements.resetModal);
+}
+
+function closeResetDialog() {
+  hideModal(elements.resetModal);
+  elements.resetButton.focus();
+}
+
 function resetDemo() {
-  const confirmed = window.confirm("Reset the demo to 1,000 credits and a 10 credit bet?");
-  if (!confirmed) return;
   state = {
     balance: STARTING_CREDITS,
     bet: 10,
@@ -349,6 +405,8 @@ function resetDemo() {
   elements.resultTitle.textContent = "Ready to play";
   elements.resultDetail.textContent = "Your next spin is waiting.";
   setStatus("Three matching symbols on the center line wins.");
+  setCabinetState("idle");
+  closeResetDialog();
   saveState();
   render();
 }
@@ -357,7 +415,19 @@ elements.spinButton.addEventListener("click", spin);
 elements.cabinetSpin.addEventListener("click", spin);
 elements.betDown.addEventListener("click", () => changeBet(-BET_STEP));
 elements.betUp.addEventListener("click", () => changeBet(BET_STEP));
-elements.resetButton.addEventListener("click", resetDemo);
+quickBetButtons.forEach((button) => button.addEventListener("click", () => setBet(button.dataset.betPreset)));
+elements.resetButton.addEventListener("click", openResetDialog);
+elements.confirmReset.addEventListener("click", resetDemo);
+elements.cancelReset.addEventListener("click", closeResetDialog);
+elements.helpButton.addEventListener("click", () => showModal(elements.helpModal));
+document.querySelectorAll("[data-close-modal]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const modal = button.dataset.closeModal === "help" ? elements.helpModal : elements.resetModal;
+    hideModal(modal);
+    if (modal === elements.helpModal) elements.helpButton.focus();
+    else elements.resetButton.focus();
+  });
+});
 elements.soundToggle.addEventListener("click", () => {
   state.soundEnabled = !state.soundEnabled;
   saveState();
@@ -366,6 +436,15 @@ elements.soundToggle.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    if (!elements.helpModal.hidden) {
+      hideModal(elements.helpModal);
+      elements.helpButton.focus();
+    } else if (!elements.resetModal.hidden) {
+      closeResetDialog();
+    }
+    return;
+  }
   if (event.code !== "Space" || event.repeat) return;
   const target = event.target;
   if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(target.tagName))) return;

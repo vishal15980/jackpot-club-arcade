@@ -4,13 +4,13 @@ A responsive browser slot machine made with plain HTML, CSS, and JavaScript. It 
 
 ## Play
 
-Serve this folder locally so the browser exposes Web Crypto for unbiased random draws:
+Start the included Node.js static server from this folder:
 
 ```powershell
-py -m http.server 8000
+node server.js
 ```
 
-Then open <http://localhost:8000>. No packages or build step are needed. Use **Spin Reels** or press **Space**. The wager can be changed in 5 credit steps from 5 to 100. Progress is saved in the current browser; **Reset Demo Credits** restores 1,000 credits and a 10 credit bet.
+Then open <http://localhost:8000/>. No packages or build step are needed. The server also serves the game if the address has an extra path suffix. Use **Spin Reels** or press **Space**. The wager can be changed in 5 credit steps from 5 to 100. Progress is saved in the current browser; **Reset Demo Credits** restores 1,000 credits and a 10 credit bet.
 
 ## Game rules and payouts
 
@@ -31,7 +31,8 @@ Bonus spins use the current bet for payout calculations, but do not charge credi
 - `styles.css` handles the responsive layout, cabinet overlay, lighting, and reel motion.
 - `js/game.js` owns game state, credit and bet handling, persistence, RNG, payout rules, and optional synthesized sound.
 - Each reel result is sampled independently according to the weights above. The code uses `crypto.getRandomValues()` and rejection sampling to map unsigned 32-bit values to integer ranges without modulo bias. Reel animation uses a long symbol strip and staggered CSS transforms with easing; the result is fixed before animation and displayed at the center payline when each reel stops.
-- The four symbol images, cabinet artwork, and background are kept as individual files under `assets/slot-machine/`.
+- The supplied image pack is used throughout the interface: the cabinet variants and side-handle poses animate the machine, the arrow sheets control wager changes and spins, the gold middle-box art frames the top-prize meter, and the popup/YES-NO/X-button art powers the help and reset dialogs. The reference GIF appears in the player guide; the background and all four symbols are used on the game screen.
+- All original image files remain individual files under `assets/slot-machine/`.
 
 ## Scope
 
