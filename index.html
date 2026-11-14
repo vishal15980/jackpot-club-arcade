@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100b25">
+    <meta name="description" content="A retro arcade slot machine demo with smooth reels and fair random outcomes.">
+    <title>Jackpot Club — Arcade Slots</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/game.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Jackpot Club home">
+          <span class="brand-mark"><img src="assets/slot-machine/slot-symbol1.png" alt=""></span>
+          <span class="brand-copy">
+            <span class="brand-name">JACKPOT <b>CLUB</b></span>
+            <span class="brand-subtitle">THE ARCADE FLOOR · EST. 1987</span>
+          </span>
+        </a>
+        <div class="topbar-status"><span class="live-dot"></span> FREE PLAY <span class="topbar-divider">/</span> CREDITS ONLY</div>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+          <span class="sound-icon" aria-hidden="true">♪</span>
+          <span id="sound-label">SOUND OFF</span>
+        </button>
+      </header>
+
+      <main id="top" class="game-layout">
+        <aside class="info-rail" aria-label="Player information and payouts">
+          <section class="panel balance-panel">
+            <div class="panel-kicker"><span class="kicker-mark">01</span> PLAYER WALLET</div>
+            <p class="metric-label">AVAILABLE CREDITS</p>
+            <p class="balance-value"><span id="balance">1,000</span><small>CR</small></p>
+            <div class="balance-rule"></div>
+            <div class="mini-stat-row">
+              <span>SESSION NET</span>
+              <strong id="session-net" class="net-positive">+0</strong>
+            </div>
+            <div class="mini-stat-row">
+              <span>SPINS PLAYED</span>
+              <strong id="spins-played">0</strong>
+            </div>
+            <p class="saved-note"><span aria-hidden="true">▣</span> Progress saves in this browser</p>
+          </section>
+
+          <section class="panel payout-panel" aria-labelledby="payout-title">
+            <div class="panel-heading">
+              <div>
+                <div class="panel-kicker"><span class="kicker-mark">02</span> PAYTABLE</div>
+                <h2 id="payout-title">Three of a kind</h2>
+              </div>
+              <span class="paytable-tag">CENTER LINE</span>
+            </div>
+            <div class="payout-list">
+              <div class="payout-row" data-payout-symbol="cherry">
+                <img src="assets/slot-machine/slot-symbol2.png" alt="">
+                <span class="payout-name">CHERRIES</span>
+                <strong>4×</strong>
+              </div>
+              <div class="payout-row" data-payout-symbol="bell">
+                <img src="assets/slot-machine/slot-symbol3.png" alt="">
+                <span class="payout-name">BELLS</span>
+                <strong>8×</strong>
+              </div>
+              <div class="payout-row payout-bonus" data-payout-symbol="seven">
+                <img src="assets/slot-machine/slot-symbol1.png" alt="">
+                <span class="payout-name">LUCKY SEVENS</span>
+                <strong>35×</strong>
+              </div>
+              <div class="payout-row" data-payout-symbol="bar">
+                <img src="assets/slot-machine/slot-symbol4.png" alt="">
+                <span class="payout-name">BAR</span>
+                <strong>60×</strong>
+              </div>
+            </div>
+            <p class="bonus-note"><span aria-hidden="true">✦</span> Triple 7s also award 2 bonus spins</p>
+          </section>
+
+          <button id="reset-button" class="reset-button" type="button"><span aria-hidden="true">↺</span> RESET DEMO CREDITS</button>
+        </aside>
+
+        <section class="stage-column" aria-label="Slot machine">
+          <div class="stage-heading">
+            <div>
+              <p class="eyebrow">MAIN FLOOR <span>—</span> MACHINE 03</p>
+              <h1>Neon <span>Jackpot</span></h1>
+            </div>
+            <div class="jackpot-chip"><span class="chip-star">✦</span><span>TOP PRIZE<strong>60× BET</strong></span></div>
+          </div>
+
+          <div class="machine-stage">
+            <div class="stage-halo" aria-hidden="true"></div>
+            <div class="cabinet-wrap" id="cabinet">
+              <img class="cabinet-art" src="assets/slot-machine/slot-machine1.png" alt="Purple arcade slot machine cabinet">
+              <div class="reels-window" id="reels-window" aria-label="Three slot reels">
+                <div class="reel" id="reel-0" aria-label="First reel"><div class="reel-track"></div></div>
+                <div class="reel" id="reel-1" aria-label="Second reel"><div class="reel-track"></div></div>
+                <div class="reel" id="reel-2" aria-label="Third reel"><div class="reel-track"></div></div>
+                <div class="payline" aria-hidden="true"><span>✦</span><span>✦</span></div>
+              </div>
+              <button id="cabinet-spin" class="spin-hotspot" type="button" aria-label="Spin the reels"></button>
+            </div>
+          </div>
+
+          <div class="stage-status" aria-live="polite" aria-atomic="true">
+            <span class="status-lamp" id="status-lamp"></span>
+            <span id="status-message">Three matching symbols on the center line wins.</span>
+            <span class="status-divider">·</span>
+            <span class="status-right">GOOD LUCK</span>
+          </div>
+          <div class="stage-footnote"><span>3 REELS</span><i></i><span>1 PAYLINE</span><i></i><span>FAIR RANDOM DRAWS</span></div>
+        </section>
+
+        <aside class="controls-rail" aria-label="Game controls">
+          <section class="panel controls-panel">
+            <div class="panel-kicker"><span class="kicker-mark">03</span> YOUR TURN</div>
+            <h2>Set your wager</h2>
+            <p class="control-description">Choose a bet, then spin the reels.</p>
+            <div class="bet-stepper" aria-label="Wager amount">
+              <button id="bet-down" class="step-button" type="button" aria-label="Decrease bet">−</button>
+              <div class="bet-display"><span id="bet-value">10</span><small>CR / SPIN</small></div>
+              <button id="bet-up" class="step-button" type="button" aria-label="Increase bet">+</button>
+            </div>
+            <div class="bet-hints"><span>MIN 5</span><span>MAX 100</span></div>
+
+            <button id="spin-button" class="spin-button" type="button">
+              <span class="spin-icon" aria-hidden="true"></span>
+              <span class="spin-button-copy"><strong id="spin-label">SPIN REELS</strong><small>OR PRESS SPACE</small></span>
+              <span class="spin-arrow" aria-hidden="true">›</span>
+            </button>
+            <div class="free-spins" id="free-spins" hidden>
+              <span class="free-spin-star" aria-hidden="true">✦</span>
+              <span><strong id="free-spins-count">0</strong> BONUS SPINS READY</span>
+            </div>
+            <p class="no-credit-note" id="no-credit-note" hidden>Not enough credits. Reset demo credits to play again.</p>
+          </section>
+
+          <section class="panel result-panel" aria-labelledby="result-title">
+            <div class="panel-kicker"><span class="kicker-mark">04</span> LAST RESULT</div>
+            <div class="result-main">
+              <div>
+                <h2 id="result-title">Ready to play</h2>
+                <p id="result-detail">Your next spin is waiting.</p>
+              </div>
+              <div class="last-payout"><small>WIN</small><strong id="last-win">—</strong></div>
+            </div>
+            <div class="result-separator"></div>
+            <p class="fairness-note"><span aria-hidden="true">◈</span> Every reel is drawn independently with secure browser randomness.</p>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>JACKPOT CLUB <b>·</b> ARCADE DEMO</span>
+        <span>NO PURCHASE · NO REAL MONEY · JUST FOR FUN</span>
+      </footer>
+    </div>
+  </body>
+</html>
