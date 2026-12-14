@@ -10,7 +10,7 @@ Start the included Node.js static server from this folder:
 node server.js
 ```
 
-Then open <http://localhost:8000/>. No packages or build step are needed. The server also serves the game if the address has an extra path suffix. Use **Spin Reels** or press **Space**. The wager can be changed in 5 credit steps from 5 to 100. Progress is saved in the current browser; **Reset Demo Credits** restores 1,000 credits and a 10 credit bet.
+Then open <https://vishal15980.github.io/jackpot-club-arcade/>. No packages or build step are needed. The server also serves the game if the address has an extra path suffix. Use **Spin Reels** or press **Space**. The wager can be changed in 5 credit steps from 5 to 100. Progress is saved in the current browser; **Reset Demo Credits** restores 1,000 credits and a 10 credit bet.
 
 ## Game rules and payouts
 
